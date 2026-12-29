@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>విత్‌డ్రాయల్ బెనిఫిట్ కాలిక్యులేటర్</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201c,#e9f1ec);--soft:light-dark(#f2f7f3,#18241f);--mut:light-dark(#4d5e57,#a9bbb2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Telugu","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+.num{font-family:"Inter Tight",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--g);color:#fff;padding:22px 0 30px}
+.top h1{font-size:clamp(26px,4.6vw,40px);font-weight:800}
+.top p{margin:6px 0 0;color:var(--lime);max-width:64ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;color:#14201c;border-radius:16px;padding:20px}
+.top .card p{color:inherit}
+.card label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+.card small{display:block;color:#5a6b64;font-size:13px;line-height:1.45}
+.card h3{font-size:16px;margin-top:16px;padding-top:12px;border-top:1px solid #dbe6df;color:#00463c}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #b9cbc1;border-radius:10px;background:#fff;color:#14201c;min-height:46px}
+input:focus,select:focus{outline:3px solid var(--coral);outline-offset:1px}
+.res{background:var(--lime);color:#0c2a22}
+.big{font-family:"Inter Tight",sans-serif;font-size:clamp(38px,8vw,60px);font-weight:800;line-height:1;margin:8px 0 4px}
+.tag{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.tag.p{background:var(--coral)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin-top:12px;font-size:15px}
+.kv b{font-family:"Inter Tight","Noto Sans Telugu",sans-serif}
+.note{margin-top:12px;font-size:14px;line-height:1.5}
+.fam{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.fam div{background:#fff;border-radius:10px;padding:8px 10px;font-size:13px}
+.fam b{display:block;font-family:"Inter Tight",sans-serif;font-size:20px}
+[hidden]{display:none!important}
+</style>
+<header class="top"><div class="w">
+<h1>విత్‌డ్రాయల్ బెనిఫిట్ కాలిక్యులేటర్</h1>
+<p>పదేళ్ళ లోపు ఉద్యోగం మానేస్తే పెన్షన్ ఖాతా నుంచి ఒకేసారి ఎంత వస్తుంది (ఫారం 10C)? ఎప్పుడు వస్తుంది? పదేళ్ళు పూర్తి చేస్తే ఏమి వస్తుంది? మీ వివరాలు నింపి మీరే లెక్కించుకోండి.</p>
+
+
+<div class="grid" id="vw">
+<form class="card" id="f">
+<p class="note" style="margin-top:0"><b class="req">✱</b> గుర్తు ఉన్నవి తప్పనిసరి.</p>
+<label for="yy">మీ పెన్షన్ సర్వీసు (అన్ని ఉద్యోగాలు కలిపి) <b class="req">✱</b></label>
+<div class="row"><select id="yy" aria-label="సంవత్సరాలు"></select><select id="mm" aria-label="నెలలు"></select></div>
+<small>జీతం లేని రోజులు (NCP) తీసేసిన తర్వాతి సర్వీసు.</small>
+<label for="wg">ఉద్యోగం మానేసిన నెల జీతం (బేసిక్ + డీఏ), ₹ <b class="req">✱</b></label>
+<input id="wg" type="number" inputmode="numeric" min="0" step="100" placeholder="ఉదా: 15000">
+<label for="ex">ఉద్యోగం మానేసిన తేదీ <b class="req">✱</b></label>
+<input id="ex" type="date">
+<small>దీని ఆధారంగా జీత పరిమితి: ₹6,500 / ₹15,000 / ₹25,000.</small>
+<label for="db">పుట్టిన తేదీ (ఐచ్ఛికం)</label>
+<input id="db" type="date">
+<small>58 ఏళ్ళు ఎప్పుడు నిండుతాయో చూసి, డబ్బు ఎప్పుడు వస్తుందో చెప్పడానికి.</small>
+</form>
+<section class="card res" aria-live="polite">
+<span class="tag" id="tg">విత్‌డ్రాయల్ బెనిఫిట్</span>
+<div class="big" id="amt"></div>
+<div id="sub"></div>
+<div class="kv" id="kv"></div>
+<p class="note" id="nt"></p>
+</section>
+</div>
+
+</div>
+</div></header>
+
+<style>
+.req{color:#d23;font-weight:700}
+.cmp{padding:30px 0}
+.cmp h2{font-size:clamp(22px,3.4vw,30px)}
+.cmp p{color:var(--mut);max-width:70ch}
+.bars{margin-top:14px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar span:first-child{font-size:14px}
+.track{background:var(--soft);border-radius:8px;height:30px;overflow:hidden}
+.fill{height:100%;background:var(--g);border-radius:8px;transition:width .4s}
+.fill.c{background:var(--coral)}
+.bar b{font-family:"Inter Tight","Noto Sans Telugu",sans-serif;white-space:nowrap}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+.key{margin-top:18px;background:var(--soft);border-left:5px solid var(--coral);padding:14px 16px;border-radius:8px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:10px}
+.tg div{background:var(--soft);border-radius:8px;padding:6px 8px;font-size:13px;text-align:center}
+.tg div.on{background:var(--g);color:#fff}
+.tg b{display:block;font-family:"Inter Tight",sans-serif;font-size:16px}
+</style>
+<section class="cmp" id="cw"><div class="w">
+<h2>9 ఏళ్ళ తర్వాత ఒకేసారి డబ్బు పెరగదు, కానీ 10 ఏళ్ళకు జీవితాంతం పెన్షన్</h2>
+<p id="cp"></p>
+<div class="bars" id="bars"></div>
+<div class="key" id="key"></div>
+<h2 style="font-size:22px;margin-top:28px">నెలల వారీ గుణకాల పట్టిక (ఒకేసారి డబ్బు = జీతం × గుణకం)</h2>
+<div class="tg" id="tg2"></div>
+</div></section>
+
+
+<style>
+.foot{background:var(--g);color:#fff;padding:24px 0;font-size:14px}
+.foot a{color:var(--lime);font-weight:600}
+.foot p{margin:6px 0;max-width:84ch}
+</style>
+<footer class="foot"><div class="w">
+<p><b>నెలవారీ పెన్షన్ లెక్కకు:</b> <a href="./">పీఎఫ్ పెన్షన్ కాలిక్యులేటర్</a> • <a href="https://youtu.be/MkSuSmmVgMs">పెన్షన్ లెక్క పార్ట్ 1</a></p>
+<p>ఇది KCO Media అవగాహన కోసం చేసిన అంచనా మాత్రమే, అధికారిక లెక్క కాదు. తుది మొత్తం మీ పీఎఫ్ రికార్డుల ఆధారంగా EPFO నిర్ణయిస్తుంది. 16.11.1995 కి ముందు సర్వీసు (పాస్ట్ సర్వీసు) ఉన్నవారికి లెక్క వేరు. మీరు నింపిన వివరాలు ఎక్కడికీ పంపబడవు, ఎక్కడా సేవ్ కావు – లెక్క మీ ఫోన్‌లోనే జరుగుతుంది.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const d=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=x=>x.toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
+const DAY=864e5, days=(a,b)=>b<a?0:Math.round((b-a)/DAY)+1;
+const F=[0,0.08,0.17,0.25,0.33,0.42,0.51,0.60,0.68,0.77,0.85,0.94,1.02,1.10,1.18,1.26,1.34,1.42,1.51,1.59,1.67,1.75,1.83,1.91,1.99,2.07,2.16,2.24,2.32,2.40,2.49,2.57,2.65,2.73,2.82,2.90,2.98,3.06,3.15,3.23,3.32,3.40,3.49,3.57,3.65,3.74,3.82,3.91,3.99,4.08,4.16,4.25,4.33,4.42,4.51,4.59,4.68,4.76,4.85,4.93,5.02,5.11,5.20,5.28,5.37,5.46,5.55,5.63,5.72,5.81,5.90,5.98,6.07,6.16,6.25,6.34,6.42,6.51,6.60,6.69,6.78,6.87,6.95,7.04,7.13,7.22,7.31,7.40,7.49,7.58,7.68,7.77,7.86,7.95,8.04,8.13,8.22,8.31,8.41,8.50,8.59,8.68,8.78,8.87,8.96,9.05,9.15,9.24,9.33,9.33,9.33,9.33,9.33,9.33,9.33,9.33,9.33,9.33,9.33,9.33,9.33];
+const C1=new Date(2014,8,1), C2=new Date(2026,8,17), P95=new Date(1995,10,16), E95=new Date(1995,10,15), E14=new Date(2014,7,31);
+const capAt=x=>x<C1?6500:x<C2?15000:25000;
+
+/* ---------- withdrawal tab ---------- */
+const yy=$('yy'),mm=$('mm');
+yy.innerHTML='<option value="">ఏళ్ళు</option>'+Array.from({length:16},(_,i)=>`<option value="${i}">${i} ఏళ్ళు</option>`).join('');
+mm.innerHTML='<option value="">నెలలు</option>'+Array.from({length:12},(_,i)=>`<option value="${i}">${i} నెలలు</option>`).join('');
+
+$('tg2').innerHTML=F.slice(1).map((v,i)=>`<div data-m="${i+1}">${i+1} నెలలు<b>${v.toFixed(2)}</b></div>`).join('');
+function calcW(){
+  const m=(+yy.value)*12+(+mm.value), w=Math.max(0,+$('wg').value||0), ex=d($('ex').value), db=d($('db').value);
+  if(yy.value===''||!(w>0)||!ex){$('tg').textContent='విత్‌డ్రాయల్ బెనిఫిట్';$('tg').className='tag';$('amt').textContent='—';$('sub').textContent='✱ గుర్తు ఉన్న వివరాలు నింపండి: సర్వీసు, మానేసిన నెల జీతం, మానేసిన తేదీ.';$('kv').innerHTML='';$('nt').textContent='';$('cp').textContent='వివరాలు నింపిన తర్వాత ఇక్కడ పోలిక కనిపిస్తుంది.';$('bars').innerHTML='';$('key').innerHTML='';document.querySelectorAll('#tg2 div').forEach(e=>e.classList.remove('on'));return}
+  const c=ex?capAt(ex):15000, pw=Math.min(w,c), kv=[['మొత్తం సర్వీసు',`${m} నెలలు`],['జీత పరిమితి',rs(c)],['లెక్కకు జీతం',rs(pw)]];
+  let note='';
+  if(m>=114){
+    const yrs=Math.floor(m/12)+(m%12>=6?1:0), pen=Math.max(1000,pw*yrs/70);
+    $('tg').textContent='పెన్షన్ అర్హత';$('tg').className='tag p';
+    $('amt').textContent=rs(pen)+' / నెల';
+    $('sub').textContent='ఒకేసారి డబ్బు రాదు. 58 ఏళ్ళ నుంచి జీవితాంతం పెన్షన్ (50 నుంచి తగ్గింపుతో). ఖచ్చితమైన లెక్కకు కింద ఉన్న పెన్షన్ కాలిక్యులేటర్ లింక్ చూడండి.';
+    kv.push(['పెన్షన్ సర్వీసు',`${yrs} ఏళ్ళు (6 నెలలు పైన ఒక ఏడాది)`]);
+  } else if(m<1){
+    $('tg').textContent='విత్‌డ్రాయల్ బెనిఫిట్';$('tg').className='tag';$('amt').textContent='₹0';$('sub').textContent='సర్వీసు నమోదు చేయండి.';
+  } else {
+    const f=F[m], wb=pw*f;
+    $('tg').textContent='విత్‌డ్రాయల్ బెనిఫిట్ (ఒకేసారి)';$('tg').className='tag';
+    $('amt').textContent=rs(wb);$('sub').textContent=`${rs(pw)} × గుణకం ${f.toFixed(2)}`;
+    const mc=Math.round(pw*0.0833);kv.push(['గుణకం',f.toFixed(2)],['యజమాని పెన్షన్‌లోకి వేసింది (సుమారు)',`${rs(mc*m)} (నెలకు ${rs(mc)} × ${m})`]);
+    if(ex&&ex>=new Date(2026,5,29)){
+      let pay=new Date(ex.getFullYear(),ex.getMonth()+36,ex.getDate()),why='చివరి చందా తర్వాత 36 నెలలు';
+      if(db){const s=new Date(db.getFullYear()+58,db.getMonth(),db.getDate());if(s<pay){pay=s;why='58 ఏళ్ళు నిండిన రోజు'}}
+      kv.push(['ఎప్పుడు వస్తుంది',`${fmt(pay)} నుంచి (${why})`]);
+      note='ఈ 36 నెలల్లో మళ్ళీ పీఎఫ్ ఉన్న ఉద్యోగంలో చేరితే, పాత సర్వీసు కలిసి పదేళ్ళ పెన్షన్‌కు దగ్గరవుతారు. లేదా డబ్బు బదులు స్కీమ్ సర్టిఫికెట్ తీసుకోవచ్చు.';
+    } else note='29.06.2026 కి ముందు ఉద్యోగం మానేసినవారికి అప్పటి నియమాలు వర్తిస్తాయి.';
+    note+=' "యజమాని వేసింది" అంచనా ప్రతి నెలా ఇదే జీతం అనుకుని వేసినది.';
+  }
+  $('kv').innerHTML=kv.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('');
+  $('nt').textContent=note;
+  const w108=pw*9.33, pen10=Math.max(1000,pw*10/70);
+  $('cp').textContent=`ఇదే జీతం ${rs(pw)} తో పోలిక:`;
+  const rows=[];
+  if(m>=1&&m<108)rows.push(['మీ సర్వీసుకు ఒకేసారి',pw*F[m],'']);
+  rows.push(['9 ఏళ్ళకు ఒకేసారి',w108,''],['9 ఏళ్ళ 5 నెలలకు ఒకేసారి',w108,''],['10 ఏళ్ళకు ఒకేసారి డబ్బు',0,'c']);
+  const mx=Math.max(...rows.map(r=>r[1]),1);
+  $('bars').innerHTML=rows.map(([l,v,k])=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill ${k}" style="width:${(v/mx*100).toFixed(1)}%"></div></div><b>${v?rs(v):'లేదు – పెన్షన్'}</b></div>`).join('');
+  $('key').innerHTML=`10 ఏళ్ళు పూర్తయితే నెలకు దాదాపు <b>${rs(pen10)}</b> జీవితాంతం. 9 ఏళ్ళ ఒకేసారి డబ్బు ${rs(w108)}, ఆ పెన్షన్‌తో దాదాపు <b>${Math.ceil(w108/pen10)} నెలల్లో</b> వచ్చేస్తుంది.`;
+  document.querySelectorAll('#tg2 div').forEach(e=>e.classList.toggle('on',+e.dataset.m===m));
+}
+$('f').addEventListener('input',calcW);$('f').addEventListener('submit',e=>e.preventDefault());
+
+
+calcW();
+}
+</script>
+
+</body>
+</html>
