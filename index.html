@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>పీఎఫ్ పెన్షన్ కాలిక్యులేటర్</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Noto+Sans+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201c,#e9f1ec);--soft:light-dark(#f2f7f3,#18241f);--mut:light-dark(#4d5e57,#a9bbb2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Telugu","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+.num{font-family:"Inter Tight",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--g);color:#fff;padding:22px 0 30px}
+.top h1{font-size:clamp(26px,4.6vw,40px);font-weight:800}
+.top p{margin:6px 0 0;color:var(--lime);max-width:64ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;color:#14201c;border-radius:16px;padding:20px}
+.top .card p{color:inherit}
+.card label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+.card small{display:block;color:#5a6b64;font-size:13px;line-height:1.45}
+.card h3{font-size:16px;margin-top:16px;padding-top:12px;border-top:1px solid #dbe6df;color:#00463c}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #b9cbc1;border-radius:10px;background:#fff;color:#14201c;min-height:46px}
+input:focus,select:focus{outline:3px solid var(--coral);outline-offset:1px}
+.res{background:var(--lime);color:#0c2a22}
+.big{font-family:"Inter Tight",sans-serif;font-size:clamp(38px,8vw,60px);font-weight:800;line-height:1;margin:8px 0 4px}
+.tag{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.tag.p{background:var(--coral)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin-top:12px;font-size:15px}
+.kv b{font-family:"Inter Tight","Noto Sans Telugu",sans-serif}
+.note{margin-top:12px;font-size:14px;line-height:1.5}
+.fam{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.fam div{background:#fff;border-radius:10px;padding:8px 10px;font-size:13px}
+.fam b{display:block;font-family:"Inter Tight",sans-serif;font-size:20px}
+[hidden]{display:none!important}
+</style>
+<header class="top"><div class="w">
+<h1>పీఎఫ్ పెన్షన్ కాలిక్యులేటర్</h1>
+<p>పదేళ్ళు (9 ఏళ్ళ 6 నెలలు) సర్వీసు ఉంటే నెలకు ఎంత పెన్షన్ వస్తుంది? మీ వివరాలు నింపి మీరే లెక్కించుకోండి. మీ తర్వాత కుటుంబానికి వచ్చే పెన్షన్ కూడా చూపిస్తుంది.</p>
+
+
+<div class="grid" id="vp">
+<form class="card" id="pf" novalidate>
+<p class="note" style="margin-top:0"><b class="req">✱</b> గుర్తు ఉన్నవి తప్పనిసరి. మీ తేదీలకు వర్తించే ప్రశ్నలు మాత్రమే కనిపిస్తాయి.</p>
+<p class="note" style="margin-top:0">పెన్షన్ జీతం = పెన్షన్ చందా ఏ జీతం మీద జమ అయిందో ఆ జీతం (బేసిక్ + డీఏ, ఆ కాలపు పరిమితి లోపే). పాస్‌బుక్‌లో పెన్షన్ చందాను 8.33% తో భాగిస్తే వస్తుంది: ఉదా. ₹1,250 ÷ 8.33% = ₹15,000.</p>
+<label for="pdob">1. పుట్టిన తేదీ <b class="req">✱</b></label>
+<input id="pdob" type="date" required>
+<label for="pdoj">2. పెన్షన్ స్కీములో మొదట చేరిన తేదీ <b class="req">✱</b></label>
+<input id="pdoj" type="date" required>
+<small>1995 కి ముందు చేరితే, ఫ్యామిలీ పెన్షన్ స్కీము (1971) లో చేరిన తేదీ. మధ్యలో పెన్షన్ డబ్బు తీసుకోకుండా సర్వీసు ట్రాన్స్‌ఫర్ చేసుకుంటేనే మొదటి తేదీ.</small>
+<label for="plast">3. చివరి పని దినం <b class="req">✱</b></label>
+<input id="plast" type="date" required>
+<label for="page">4. పెన్షన్ ఏ వయసు నుంచి తీసుకుంటారు? <b class="req">✱</b></label>
+<select id="page"></select>
+<div id="psb">
+<h3>15.11.1995 కి ముందు చేరినవారికి</h3>
+<label for="psal">5. 15.11.1995 నాటి జీతం <b class="req">✱</b></label>
+<select id="psal"><option value="">ఎంచుకోండి</option><option value="0">₹2,500 వరకు</option><option value="1">₹2,500 కంటే ఎక్కువ</option></select>
+</div>
+<div id="pa">
+<h3 id="pah">31.08.2014 వరకు ఉన్న సర్వీసు</h3>
+<label for="pwa" id="pwal">6. సెప్టెంబర్ 2013 – ఆగస్టు 2014 (12 నెలల) సగటు పెన్షన్ జీతం, ₹ <b class="req">✱</b></label>
+<input id="pwa" type="number" inputmode="numeric" min="0" step="100" placeholder="ఉదా: 15000">
+<small id="pwas">ఈ కాలంలో పెన్షన్ జీతం గరిష్ఠం ₹6,500.</small>
+<label for="pna">7. ఈ కాలంలో జీతం లేని రోజులు (NCP)</label>
+<input id="pna" type="number" inputmode="numeric" min="0" placeholder="0">
+<small>తెలియకపోతే ఖాళీ వదలండి (0 గా తీసుకుంటాం).</small>
+</div>
+<div id="pb">
+<h3>01.09.2014 నుంచి ఉన్న సర్వీసు</h3>
+<p class="note" id="pbw" style="margin:4px 0 8px"></p>
+<div id="pb0"><label for="pw0">8a. <span id="pl0"></span> సగటు పెన్షన్ జీతం, ₹ <b class="req">✱</b></label>
+<input id="pw0" type="number" inputmode="numeric" min="0" step="100" placeholder="ఉదా: 15000"><small>01.09.2014 ముందు నెలలు. పెన్షన్ జీతం గరిష్ఠం ₹6,500.</small></div>
+<div id="pb1"><label for="pw1">8b. <span id="pl1"></span> సగటు పెన్షన్ జీతం, ₹ <b class="req">✱</b></label>
+<input id="pw1" type="number" inputmode="numeric" min="0" step="100" placeholder="ఉదా: 15000"><small>పెన్షన్ జీతం గరిష్ఠం ₹15,000.</small></div>
+<div id="pb2"><label for="pw2">8c. <span id="pl2"></span> సగటు పెన్షన్ జీతం, ₹ <b class="req">✱</b></label>
+<input id="pw2" type="number" inputmode="numeric" min="0" step="100" placeholder="ఉదా: 25000"><small>17.09.2026 నుంచి నెలలు. పెన్షన్ జీతం గరిష్ఠం ₹25,000.</small></div>
+<label for="pnb">9. 01.09.2014 నుంచి జీతం లేని రోజులు (NCP)</label>
+<input id="pnb" type="number" inputmode="numeric" min="0" placeholder="0">
+<small>తెలియకపోతే ఖాళీ వదలండి (0 గా తీసుకుంటాం).</small>
+</div>
+</form>
+<section class="card res" aria-live="polite">
+<span class="tag" id="ptg">నెలవారీ పెన్షన్</span>
+<div class="big" id="pamt"></div>
+<div id="psub"></div>
+<div class="kv" id="pkv"></div>
+<div class="fam" id="pfam"></div>
+<p class="note" id="pnt"></p>
+</section>
+</div>
+</div></header>
+
+<style>
+.req{color:#d23;font-weight:700}
+.cmp{padding:30px 0}
+.cmp h2{font-size:clamp(22px,3.4vw,30px)}
+.cmp p{color:var(--mut);max-width:70ch}
+.bars{margin-top:14px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar span:first-child{font-size:14px}
+.track{background:var(--soft);border-radius:8px;height:30px;overflow:hidden}
+.fill{height:100%;background:var(--g);border-radius:8px;transition:width .4s}
+.fill.c{background:var(--coral)}
+.bar b{font-family:"Inter Tight","Noto Sans Telugu",sans-serif;white-space:nowrap}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+.key{margin-top:18px;background:var(--soft);border-left:5px solid var(--coral);padding:14px 16px;border-radius:8px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:10px}
+.tg div{background:var(--soft);border-radius:8px;padding:6px 8px;font-size:13px;text-align:center}
+.tg div.on{background:var(--g);color:#fff}
+.tg b{display:block;font-family:"Inter Tight",sans-serif;font-size:16px}
+</style>
+
+<section class="cmp" id="cpn"><div class="w">
+<h2>మీ పెన్షన్ ఎలా లెక్కించాం</h2>
+<p>పెన్షన్ = పెన్షనబుల్ జీతం × సర్వీసు రోజులు ÷ (365 × 70). 15.11.1995 ముందు సర్వీసుకు పాస్ట్ సర్వీసు ప్రయోజనం (సర్వీసు, జీతం బట్టి మొత్తం × పట్టిక B గుణకం). 31.08.2014 వరకు 12 నెలల సగటు (₹6,500 పరిమితి), ఆ తర్వాత 60 నెలల సగటు (ప్రతి నెలకు ఆ నెల పరిమితి).</p>
+<div class="bars" id="pbars"></div>
+<div class="key" id="pkey"></div>
+</div></section>
+
+<style>
+.foot{background:var(--g);color:#fff;padding:24px 0;font-size:14px}
+.foot a{color:var(--lime);font-weight:600}
+.foot p{margin:6px 0;max-width:84ch}
+</style>
+<footer class="foot"><div class="w">
+<p><b>పూర్తి పెన్షన్ లెక్క వీడియోలు:</b> <a href="https://youtu.be/MkSuSmmVgMs">పార్ట్ 1 – ఒకే జీతం… మూడు పెన్షన్లు</a> • <a href="https://youtu.be/PTAfaonf60I">పార్ట్ 2 – 50? 58? 60?</a></p>
+<p>ఇది KCO Media అవగాహన కోసం చేసిన అంచనా మాత్రమే, అధికారిక లెక్క కాదు. తుది మొత్తం మీ పీఎఫ్ రికార్డుల ఆధారంగా EPFO నిర్ణయిస్తుంది. <b>ఇది సాధారణ పెన్షనర్ల కోసం మాత్రమే – హయ్యర్ పెన్షన్ (జాయింట్ ఆప్షన్) వారికి కాదు.</b> సర్వీసులో మరణం, అంగవైకల్యం పెన్షన్‌లకు కూడా వర్తించదు. 17.09.2026 నుంచి సర్వీసుకు ₹25,000 పరిమితితో వేరే భాగంగా లెక్కించాం; EPFO స్పష్టత వస్తే మారవచ్చు. మీరు నింపిన వివరాలు ఎక్కడికీ పంపబడవు, ఎక్కడా సేవ్ కావు – లెక్క మీ ఫోన్‌లోనే జరుగుతుంది.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const d=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=x=>x.toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
+const DAY=864e5, days=(a,b)=>b<a?0:Math.round((b-a)/DAY)+1;
+const TB=[1.039,1.122,1.212,1.309,1.413,1.526,1.649,1.781,1.923,2.077,2.243,2.423,2.616,2.826,3.052,3.296,3.560,3.845,4.152,4.485,4.843,5.231,5.649,6.101,6.589,7.117,7.686,8.301,8.965,9.862,10.457,11.294,12.197,13.173,14.2271,15.36555,16.59509,17.92303,19.35722,20.90618,22.57909,24.38586];
+const AGEF={50:.721,51:.751,52:.783,53:.815,54:.849,55:.885,56:.922,57:.96,58:1,59:1.04,60:1.0816};
+const C1=new Date(2014,8,1), C2=new Date(2026,8,17), P95=new Date(1995,10,16), E95=new Date(1995,10,15), E14=new Date(2014,7,31);
+const capAt=x=>x<C1?6500:x<C2?15000:25000;
+
+/* ---------- pension tab ---------- */
+$('page').innerHTML='<option value="">ఎంచుకోండి</option>'+Array.from({length:11},(_,i)=>`<option value="${50+i}">${50+i} ఏళ్ళు${i===8?' (పూర్తి పెన్షన్)':''}</option>`).join('');
+function ageOn(db,x){let a=x.getFullYear()-db.getFullYear();if(x.getMonth()<db.getMonth()||(x.getMonth()===db.getMonth()&&x.getDate()<db.getDate()))a--;return a}
+const MN=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+const mlab=x=>`${MN[x.getMonth()]} ${x.getFullYear()}`;
+function win60(last){const bl=[[],[],[]];for(let k=59;k>=0;k--){const x=new Date(last.getFullYear(),last.getMonth()-k,15);bl[x<C1?0:x<C2?1:2].push(x)}return bl}
+function calcP(){
+  const db=d($('pdob').value),dj=d($('pdoj').value),sa=+$('page').value;let dl=d($('plast').value),cap58=false;
+  const blankKV=()=>{};
+  const out=(t,s)=>{$('pamt').textContent=t;$('psub').textContent=s;$('pkv').innerHTML='';$('pfam').innerHTML='';$('pnt').textContent='';$('pbars').innerHTML='';$('pkey').textContent=''};
+  if(!db||!dj||!dl){$('psb').hidden=$('pa').hidden=$('pb').hidden=true;out('—','✱ ముందుగా 1, 2, 3 ప్రశ్నలు (పుట్టిన తేదీ, చేరిన తేదీ, చివరి పని దినం) నింపండి. మిగతా ప్రశ్నలు మీ తేదీలను బట్టి కనిపిస్తాయి.');$('ptg').textContent='నెలవారీ పెన్షన్';$('ptg').className='tag';return}
+  {const b58=new Date(db.getFullYear()+58,db.getMonth(),db.getDate()-1);if(dl>b58){dl=b58;cap58=true}}
+  if(dl<dj||dj<new Date(1971,2,1)||dl<P95){out('—','తేదీలు సరిచూడండి: చేరిన తేదీ 01.03.1971 తర్వాత, చివరి పని దినం 16.11.1995 తర్వాత ఉండాలి.');return}
+  const hasPS=dj<P95, hasA=dj<=E14, hasB=dl>=C1, old=dl<C1;
+  $('psb').hidden=!hasPS;$('pa').hidden=!hasA;$('pb').hidden=!hasB;
+  $('pah').textContent=old?'సర్వీసు (2014 కి ముందే మానేశారు)':'31.08.2014 వరకు ఉన్న సర్వీసు';
+  $('pwal').firstChild.textContent=old?'6. ఉద్యోగం మానేసే ముందు 12 నెలల సగటు పెన్షన్ జీతం, ₹ ':'6. సెప్టెంబర్ 2013 – ఆగస్టు 2014 (12 నెలల) సగటు పెన్షన్ జీతం, ₹ ';
+  const capOld=old&&dl<new Date(2001,5,1)?5000:6500;
+  $('pwas').textContent=`ఈ కాలంలో పెన్షన్ జీతం గరిష్ఠం ${rs(old?capOld:6500)}.`;
+  const bl=hasB?win60(dl):[[],[],[]];
+  [0,1,2].forEach(i=>{$('pb'+i).hidden=!bl[i].length;if(bl[i].length)$('pl'+i).textContent=`${mlab(bl[i][0])} – ${mlab(bl[i][bl[i].length-1])} (${bl[i].length} నెలల)`});
+  if(hasB)$('pbw').textContent=`చివరి 60 నెలలు: ${mlab(new Date(dl.getFullYear(),dl.getMonth()-59,1))} – ${mlab(dl)}. ప్రతి భాగానికి సగటు పెన్షన్ జీతం ఇవ్వండి.`;
+  const miss=[];
+  if(!$('page').value)miss.push('4');
+  if(hasPS&&$('psal').value==='')miss.push('5');
+  if(hasA&&!(+$('pwa').value>0))miss.push('6');
+  [0,1,2].forEach(i=>{if(hasB&&bl[i].length&&!(+$('pw'+i).value>0))miss.push('8'+'abc'[i])});
+  const over=[];
+  if(hasA&&+$('pwa').value>(old?capOld:6500))over.push(`ప్రశ్న 6: గరిష్ఠం ${rs(old?capOld:6500)}`);
+  [[0,6500],[1,15000],[2,25000]].forEach(([i,c])=>{if(hasB&&bl[i].length&&+$('pw'+i).value>c)over.push(`ప్రశ్న 8${'abc'[i]}: గరిష్ఠం ${rs(c)}`)});
+  if(!miss.length&&over.length){out('—',`పెన్షన్ జీతం పరిమితి దాటకూడదు – ${over.join('; ')}. పెన్షన్ చందా ఏ జీతం మీద జమ అయిందో అదే నింపండి.`);$('ptg').textContent='నెలవారీ పెన్షన్';$('ptg').className='tag';return}
+  if(miss.length){out('—',`✱ ఇంకా నింపాల్సినవి: ప్రశ్న ${miss.join(', ')}.`);$('ptg').textContent='నెలవారీ పెన్షన్';$('ptg').className='tag';return}
+  const ncA=hasA?Math.max(0,+$('pna').value||0):0, ncB=hasB?Math.max(0,+$('pnb').value||0):0;
+  // past service: para 9(b) - 6 months and above rounded to a year, below 6 months ignored
+  let psR=0;if(hasPS){let m=(1995-dj.getFullYear())*12+(10-dj.getMonth())-(16<dj.getDate()?1:0);m=Math.max(0,m);psR=Math.floor(m/12)+((m%12)>=6?1:0)}
+  let dA=hasA?Math.max(0,days(dj>P95?dj:P95,dl<E14?dl:E14)-ncA):0;
+  let dB1=hasB?days(dj>C1?dj:C1,dl<C2?dl:new Date(2026,8,16)):0, dB2=(hasB&&dl>=C2)?days(dj>C2?dj:C2,dl):0;
+  if(ncB){const t=dB1+dB2||1, c1=Math.round(ncB*dB1/t);dB1=Math.max(0,dB1-c1);dB2=Math.max(0,dB2-(ncB-c1))}
+  const actY=(dA+dB1+dB2)/365.25, eligY=psR+actY, eligR=Math.floor(eligY)+((eligY%1)>=0.5?1:0);
+  const exitAge=ageOn(db,dl);
+  if(eligR<10){out('పెన్షన్ రాదు',`అర్హత సర్వీసు ${eligY.toFixed(1)} ఏళ్ళు మాత్రమే (కనీసం 10 కావాలి, 9 ఏళ్ళ 6 నెలలు = 10). ఉద్యోగం మానేస్తే ఒకేసారి డబ్బు (విత్‌డ్రాయల్ బెనిఫిట్) తీసుకోవచ్చు, లేదా స్కీమ్ సర్టిఫికెట్ తీసుకుని తర్వాతి ఉద్యోగంలో సర్వీసు కొనసాగించండి.`);$('ptg').className='tag p';return}
+  if(sa<exitAge&&exitAge<58){out('—',`ఉద్యోగం మానేసేటప్పటికి వయసు ${exitAge}. పెన్షన్ వయసు ${exitAge} లేదా ఆ పైన ఎంచుకోండి.`);return}
+  const wt=(eligR>=20&&sa>=58)?730:0;
+  if(wt){if(dA>0)dA+=wt;else if(dB1>0)dB1+=wt;else dB2+=wt}
+  const wA=Math.min(+$('pwa').value||0,old?capOld:6500);
+  const w=[0,1,2].map(i=>+$('pw'+i).value||0);
+  const s1=bl[0].length*Math.min(w[0],6500)+bl[1].length*Math.min(w[1],15000), avB1=hasB?(s1+bl[2].length*Math.min(w[2],15000))/60:0, avB2=hasB?(s1+bl[2].length*Math.min(w[2],25000))/60:0;
+  let ps=0,psTxt='',f=0;
+  if(hasPS){const base=psR<=11?[80,85]:psR<=15?[95,105]:psR<20?[120,135]:[150,170];const amt=base[+$('psal').value];const per=(dl-P95)/(365.25*DAY);f=TB[Math.min(Math.floor(per),TB.length-1)];ps=Math.round(amt*f);psTxt=`${psR} ఏళ్ళు → ₹${amt} × గుణకం ${f} (పట్టిక B, ${Math.floor(per)}–${Math.floor(per)+1} ఏళ్ళు)`}
+  const pA=Math.round(wA*dA/25550), pB1=Math.round(avB1*dB1/25550), pB2=Math.round(avB2*dB2/25550), full=ps+pA+pB1+pB2, af=AGEF[sa]??1;
+  let mp=Math.round(full*af); const minApplied=mp<1000; if(minApplied)mp=1000;
+  $('ptg').textContent=sa<58?`తగ్గించిన పెన్షన్ (${sa} ఏళ్ళకు)`:sa>58?`వాయిదా పెన్షన్ (${sa} ఏళ్ళకు)`:'పూర్తి పెన్షన్ (58 ఏళ్ళకు)';$('ptg').className='tag';
+  $('pamt').textContent=rs(mp)+' / నెల';
+  $('psub').textContent=minApplied?'కనీస పెన్షన్ ₹1,000':(af!==1?`పూర్తి పెన్షన్ ${rs(full)} × ${(af*100).toFixed(2)}%`:'జీవితాంతం');
+  const kv=[['అర్హత సర్వీసు',`${eligY.toFixed(1)} ఏళ్ళు${hasPS?` (పాస్ట్ ${psR} + ఆ తర్వాత ${actY.toFixed(1)})`:''}`],['2 ఏళ్ళ బోనస్ (730 రోజులు)',wt?'కలిపాం':(eligR>=20?'లేదు (58 కి ముందు పెన్షన్)':'లేదు (20 ఏళ్ళ లోపు)')]];
+  if(hasA)kv.push([old?'12 నెలల సగటు పెన్షన్ జీతం':'2013-14 సగటు పెన్షన్ జీతం',rs(wA)]);
+  if(hasB)kv.push(['60 నెలల సగటు పెన్షన్ జీతం',rs(avB1)+(dB2?` / ${rs(avB2)}`:'')]);
+  if(cap58)kv.unshift(['పెన్షన్ సర్వీసు ముగింపు',`${fmt(dl)} (58 ఏళ్ళు నిండే ముందు రోజు – ఆ తర్వాత పెన్షన్ చందా ఉండదు)`]);
+  $('pkv').innerHTML=kv.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('');
+  const wid=Math.max(1000,Math.round(mp/2)), ch=Math.max(250,Math.round(wid/4)), orp=Math.max(750,Math.round(wid*0.75));
+  $('pfam').innerHTML=[['మీ తర్వాత భార్య/భర్తకు',wid],['పిల్లలకు (ఒక్కొక్కరికి, 25 ఏళ్ళ వరకు, ఇద్దరికి)',ch],['తల్లిదండ్రులు లేని పిల్లలకు (ఒక్కొక్కరికి)',orp]].map(([a,b])=>`<div>${a}<b>${rs(b)}</b></div>`).join('');
+  const parts=[];
+  if(hasPS)parts.push(['పాస్ట్ సర్వీసు ప్రయోజనం (1995 ముందు)',ps,psTxt]);
+  if(hasA)parts.push([old?'పెన్షన్ సర్వీసు':'పార్ట్ 1: 16.11.1995 – 31.08.2014',pA,`${rs(wA)} × ${dA.toLocaleString('en-IN')} రోజులు ÷ (365 × 70)`]);
+  if(hasB)parts.push(['పార్ట్ 2: 01.09.2014 – 16.09.2026',pB1,`${rs(avB1)} × ${dB1.toLocaleString('en-IN')} రోజులు ÷ (365 × 70)`]);
+  if(dB2)parts.push(['పార్ట్ 3: 17.09.2026 నుంచి',pB2,`${rs(avB2)} × ${dB2.toLocaleString('en-IN')} రోజులు ÷ (365 × 70)`]);
+  const mx=Math.max(...parts.map(p=>p[1]),1);
+  $('pbars').innerHTML=parts.map(([l,v,s])=>`<div class="bar"><span>${l}<br><small>${s}</small></span><div class="track"><div class="fill" style="width:${(v/mx*100).toFixed(1)}%"></div></div><b>${rs(v)}</b></div>`).join('');
+  $('pkey').innerHTML=`మొత్తం పూర్తి పెన్షన్: <b>${rs(full)}</b>${af!==1?` → ${sa} ఏళ్ళకు <b>${rs(mp)}</b> (పాస్ట్ సర్వీసుతో కలిపి మొత్తానికి ఈ శాతం)`:''}. పాస్‌బుక్‌లో NCP రోజులు, సర్వీసు ట్రాన్స్‌ఫర్ సరిచూసుకోండి.`;
+  $('pnt').textContent='కుటుంబ పెన్షన్: పెన్షనర్ మరణిస్తే భార్య/భర్తకు 50% (కనీసం ₹1,000), పిల్లలకు దాని 25% (కనీసం ₹250). సర్వీసులో మరణిస్తే లెక్క వేరు, ఒక్క నెల చందా ఉన్నా కనీసం ₹1,000.';
+}
+$('pf').addEventListener('input',calcP);$('pf').addEventListener('submit',e=>e.preventDefault());
+
+
+calcP();
+}
+</script>
+
+</body>
+</html>
