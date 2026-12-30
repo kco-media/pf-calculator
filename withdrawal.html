@@ -37,7 +37,7 @@ input:focus,select:focus{outline:3px solid var(--coral);outline-offset:1px}
 .big{font-family:"Inter Tight",sans-serif;font-size:clamp(38px,8vw,60px);font-weight:800;line-height:1;margin:8px 0 4px}
 .tag{display:inline-block;background:var(--g);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
 .tag.p{background:var(--coral)}
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin-top:12px;font-size:15px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4px 14px;margin-top:12px;font-size:15px}
 .kv b{font-family:"Inter Tight","Noto Sans Telugu",sans-serif}
 .note{margin-top:12px;font-size:14px;line-height:1.5}
 .fam{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
@@ -155,8 +155,8 @@ function calcW(){
     let tot=0,sum=0;
     for(const x of seg){const raw=x.last?w:(+$(x.id).value||w), cw=Math.min(raw,x.cap);x.cw=cw;tot+=x.n;sum+=x.n*cw}
     pw=sum/tot;
-    for(const x of seg){const mo=(x.n/tot*m);kv.push([`${fmt(x.last?ex:x.b)} నాటికి (${mo.toFixed(1)} నెలలు, పరిమితి ${rs(x.cap)})`,rs(x.cw)])}
-    kv.push(['సగటు జీతం (వెయిటెడ్)',rs(pw)]);
+    for(const [i,x] of seg.entries()){const mo=(x.n/tot*m), lab=i===0?`${fmt(x.b)} వరకు`:x.last?`${fmt(x.a)} నుంచి`:`${fmt(x.a)} – ${fmt(x.b)}`;kv.push([lab,`${rs(x.cw)} (${mo.toFixed(1)} నెలలు)`])}
+    kv.push(['సగటు జీతం',rs(pw)]);
   } else { pw=Math.min(w,c); kv.push(['జీత పరిమితి',rs(c)],['లెక్కకు జీతం',rs(pw)]); }
   let note='';
   if(m>=114){
@@ -171,7 +171,7 @@ function calcW(){
     const f=F[m], wb=pw*f;
     $('tg').textContent='విత్‌డ్రాయల్ బెనిఫిట్ (ఒకేసారి)';$('tg').className='tag';
     $('amt').textContent=rs(wb);$('sub').textContent=`${rs(pw)} × గుణకం ${f.toFixed(2)}`;
-    const mc=Math.round(pw*0.0833);kv.push(['గుణకం',f.toFixed(2)],['యజమాని పెన్షన్‌లోకి వేసింది (సుమారు)',`${rs(mc*m)} (నెలకు ${rs(mc)} × ${m})`]);
+    const mc=Math.round(pw*0.0833);kv.push(['గుణకం',f.toFixed(2)],['యజమాని వేసింది (సుమారు)',`${rs(mc*m)} (నెలకు ${rs(mc)} × ${m})`]);
     if(ex&&ex>=new Date(2026,5,29)){
       let pay=new Date(ex.getFullYear(),ex.getMonth()+36,ex.getDate()),why='చివరి చందా తర్వాత 36 నెలలు';
       if(db){const s=new Date(db.getFullYear()+58,db.getMonth(),db.getDate());if(s<pay){pay=s;why='58 ఏళ్ళు నిండిన రోజు'}}
