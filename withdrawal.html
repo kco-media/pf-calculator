@@ -64,6 +64,12 @@ input:focus,select:focus{outline:3px solid var(--coral);outline-offset:1px}
 <label for="db">పుట్టిన తేదీ (ఐచ్ఛికం)</label>
 <input id="db" type="date">
 <small>58 ఏళ్ళు ఎప్పుడు నిండుతాయో చూసి, డబ్బు ఎప్పుడు వస్తుందో చెప్పడానికి.</small>
+<div id="pwx" hidden>
+<p class="note" style="margin:14px 0 4px"><b>జీత పరిమితి మారిన కాలం దాటి సర్వీసు ఉంది.</b> EPS 2026 పేరా 13 ప్రకారం, ప్రతి పరిమితి కాలం చివరి జీతాన్ని ఆ కాలం పరిమితి వరకే తీసుకుని, ఆ కాలంలోని సర్వీసు ప్రకారం సగటు (వెయిటెడ్ యావరేజ్) వేస్తారు. నింపకపోతే మానేసిన నెల జీతమే అనుకుంటాం.</p>
+<div id="w01b" hidden><label for="w01">31.05.2001 నాటి జీతం (బేసిక్ + డీఏ), ₹</label><input id="w01" type="number" inputmode="numeric" min="0" step="100" placeholder="ఐచ్ఛికం"></div>
+<div id="w14b" hidden><label for="w14">31.08.2014 నాటి జీతం (బేసిక్ + డీఏ), ₹</label><input id="w14" type="number" inputmode="numeric" min="0" step="100" placeholder="ఐచ్ఛికం"></div>
+<div id="w26b" hidden><label for="w26">16.09.2026 నాటి జీతం (బేసిక్ + డీఏ), ₹</label><input id="w26" type="number" inputmode="numeric" min="0" step="100" placeholder="ఐచ్ఛికం"></div>
+</div>
 </form>
 <section class="card res" aria-live="polite">
 <span class="tag" id="tg">విత్‌డ్రాయల్ బెనిఫిట్</span>
@@ -101,7 +107,7 @@ input:focus,select:focus{outline:3px solid var(--coral);outline-offset:1px}
 <p id="cp"></p>
 <div class="bars" id="bars"></div>
 <div class="key" id="key"></div>
-<h2 style="font-size:22px;margin-top:28px">నెలల వారీ గుణకాల పట్టిక (ఒకేసారి డబ్బు = జీతం × గుణకం)</h2>
+<h2 style="font-size:22px;margin-top:28px">నెలల వారీ గుణకాల పట్టిక – EPS 2026 పట్టిక IV (ఒకేసారి డబ్బు = జీతం × గుణకం)</h2>
 <div class="tg" id="tg2"></div>
 </div></section>
 
@@ -136,7 +142,22 @@ $('tg2').innerHTML=F.slice(1).map((v,i)=>`<div data-m="${i+1}">${i+1} నెల�
 function calcW(){
   const m=(+yy.value)*12+(+mm.value), w=Math.max(0,+$('wg').value||0), ex=d($('ex').value), db=d($('db').value);
   if(yy.value===''||!(w>0)||!ex){$('tg').textContent='విత్‌డ్రాయల్ బెనిఫిట్';$('tg').className='tag';$('amt').textContent='—';$('sub').textContent='✱ గుర్తు ఉన్న వివరాలు నింపండి: సర్వీసు, మానేసిన నెల జీతం, మానేసిన తేదీ.';$('kv').innerHTML='';$('nt').textContent='';$('cp').textContent='వివరాలు నింపిన తర్వాత ఇక్కడ పోలిక కనిపిస్తుంది.';$('bars').innerHTML='';$('key').innerHTML='';document.querySelectorAll('#tg2 div').forEach(e=>e.classList.remove('on'));return}
-  const c=ex?capAt(ex):15000, pw=Math.min(w,c), kv=[['మొత్తం సర్వీసు',`${m} నెలలు`],['జీత పరిమితి',rs(c)],['లెక్కకు జీతం',rs(pw)]];
+  const c=capAt(ex), kv=[['మొత్తం సర్వీసు',`${m} నెలలు`]];
+  /* EPS 2026 para 13(1): wages at exit = weighted average of wages at the end of every wage ceiling period */
+  const st=new Date(ex.getFullYear(),ex.getMonth()-m,ex.getDate()+1);
+  const C0=new Date(2001,5,1);
+  const P=[{a:new Date(1995,10,16),b:new Date(2001,4,31),cap:5000,id:'w01'},{a:C0,b:E14,cap:6500,id:'w14'},{a:C1,b:new Date(2026,8,16),cap:15000,id:'w26'},{a:C2,b:new Date(2100,0,1),cap:25000,id:null}];
+  const seg=[];
+  for(const p of P){const a=st>p.a?st:p.a,b=ex<p.b?ex:p.b,n=days(a,b);if(n>0&&m>0)seg.push({...p,n,last:ex<=p.b})}
+  let pw, multi=seg.length>1;
+  $('pwx').hidden=!multi;['w01','w14','w26'].forEach(k=>$(k+'b').hidden=!seg.some(x=>x.id===k&&!x.last));
+  if(multi){
+    let tot=0,sum=0;
+    for(const x of seg){const raw=x.last?w:(+$(x.id).value||w), cw=Math.min(raw,x.cap);x.cw=cw;tot+=x.n;sum+=x.n*cw}
+    pw=sum/tot;
+    for(const x of seg){const mo=(x.n/tot*m);kv.push([`${fmt(x.last?ex:x.b)} నాటికి (${mo.toFixed(1)} నెలలు, పరిమితి ${rs(x.cap)})`,rs(x.cw)])}
+    kv.push(['సగటు జీతం (వెయిటెడ్)',rs(pw)]);
+  } else { pw=Math.min(w,c); kv.push(['జీత పరిమితి',rs(c)],['లెక్కకు జీతం',rs(pw)]); }
   let note='';
   if(m>=114){
     const yrs=Math.floor(m/12)+(m%12>=6?1:0), pen=Math.max(1000,pw*yrs/70);
